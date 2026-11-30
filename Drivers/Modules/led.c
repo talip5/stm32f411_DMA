@@ -1,0 +1,25 @@
+/*
+ * led.c
+ *
+ *  Created on: Aug 20, 2026
+ *      Author: efe
+ */
+
+#include "stm32f4xx_hal.h"
+
+void led_init(void){
+
+	RCC->AHB1ENR |= RCC_AHB1ENR_GPIODEN;
+
+	GPIOD->MODER |= GPIO_MODER_MODE15_0;
+	GPIOD->MODER &= ~(GPIO_MODER_MODE15_1);
+
+	GPIOD->OTYPER &= ~(GPIO_OTYPER_OT15);
+
+	GPIOD->OSPEEDR &= ~(GPIO_OSPEEDER_OSPEEDR15_0);
+	GPIOD->OSPEEDR &= ~(GPIO_OSPEEDER_OSPEEDR15_1);
+
+	GPIOD->PUPDR &= ~(GPIO_PUPDR_PUPD15_0);
+	GPIOD->PUPDR &= ~(GPIO_PUPDR_PUPD15_1);
+
+}
